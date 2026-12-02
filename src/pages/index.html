@@ -18,11 +18,14 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-photo">
-        <picture id="heroPic">
-          <source media="(max-width: 860px)" srcset="/img/01-03_hero-residence-mobile.webp">
-          <img src="/img/01-01_hero-residence-wide.webp" alt="햇살이 드는 거실의 큰 미닫이 창" width="1600" height="900" fetchpriority="high">
-        </picture>
+      <div class="hero-photo hero-video">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="/img/video-poster.webp" aria-label="창창 브랜드 영상: 창을 열고, 중문을 닫고, 샘플로 상담하고, 창창 매장으로 이어지는 장면">
+          <source src="/media/changchang-brand.mp4" type="video/mp4">
+        </video>
+        <div class="vid-ctrl">
+          <button type="button" class="vid-btn" id="heroSound" aria-pressed="false"><span class="ic-sound" aria-hidden="true"></span><span class="t">소리 켜기</span></button>
+          <button type="button" class="vid-btn" data-open-film><span class="ic-play" aria-hidden="true"></span>전체 화면으로 보기</button>
+        </div>
       </div>
       <div class="hero-card" aria-hidden="true">
         <div class="t">표준견적서 미리보기 <em>예시</em></div>
@@ -210,7 +213,7 @@
           <li><b>현장 준비</b> — 바닥 보양, 분진 차단막, 유리 운반대 반입</li>
           <li><b>설치·검수</b> — 수평 확인, 간격 조정, 실링 마감, 개폐 점검</li>
         </ul>
-        <a class="btn btn-line arrow" style="margin-top:26px" href="/process">시공 과정 자세히 보기</a>
+        <div class="hero-ctas" style="margin-top:26px"><a class="btn btn-line arrow" href="/process">시공 과정 자세히 보기</a><button type="button" class="btn btn-ghost" data-open-film><span class="ic-play dark" aria-hidden="true"></span>브랜드 영상 보기</button></div>
       </div>
     </div>
   </div>

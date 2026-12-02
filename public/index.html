@@ -6,18 +6,18 @@
 <title>창창 | 샷시·창호·유리도어 비교견적</title>
 <meta name="description" content="샷시 교체부터 상가 강화유리문·자동문 수리까지. 사진 몇 장으로 요청하면 검증된 파트너가 같은 항목의 표준견적서로 답합니다.">
 <meta name="theme-color" content="#ffffff">
-<link rel="canonical" href="https://changchang-3tf.pages.dev/">
+<link rel="canonical" href="https://changchangfactory.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="창창 | 샷시·창호·유리도어 비교견적">
 <meta property="og:title" content="창창 | 샷시·창호·유리도어 비교견적">
 <meta property="og:description" content="샷시 교체부터 상가 강화유리문·자동문 수리까지. 사진 몇 장으로 요청하면 검증된 파트너가 같은 항목의 표준견적서로 답합니다.">
-<meta property="og:image" content="https://changchang-3tf.pages.dev/img/og.jpg">
-<meta property="og:url" content="https://changchang-3tf.pages.dev/">
+<meta property="og:image" content="https://changchangfactory.pages.dev/img/og.jpg">
+<meta property="og:url" content="https://changchangfactory.pages.dev/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/style.css?v=202612021854">
+<link rel="stylesheet" href="/assets/style.css?v=202612021920">
 
 </head>
 <body class="">
@@ -76,11 +76,14 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="hero-photo">
-        <picture id="heroPic">
-          <source media="(max-width: 860px)" srcset="/img/01-03_hero-residence-mobile.webp">
-          <img src="/img/01-01_hero-residence-wide.webp" alt="햇살이 드는 거실의 큰 미닫이 창" width="1600" height="900" fetchpriority="high">
-        </picture>
+      <div class="hero-photo hero-video">
+        <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="/img/video-poster.webp" aria-label="창창 브랜드 영상: 창을 열고, 중문을 닫고, 샘플로 상담하고, 창창 매장으로 이어지는 장면">
+          <source src="/media/changchang-brand.mp4" type="video/mp4">
+        </video>
+        <div class="vid-ctrl">
+          <button type="button" class="vid-btn" id="heroSound" aria-pressed="false"><span class="ic-sound" aria-hidden="true"></span><span class="t">소리 켜기</span></button>
+          <button type="button" class="vid-btn" data-open-film><span class="ic-play" aria-hidden="true"></span>전체 화면으로 보기</button>
+        </div>
       </div>
       <div class="hero-card" aria-hidden="true">
         <div class="t">표준견적서 미리보기 <em>예시</em></div>
@@ -268,7 +271,7 @@
           <li><b>현장 준비</b> — 바닥 보양, 분진 차단막, 유리 운반대 반입</li>
           <li><b>설치·검수</b> — 수평 확인, 간격 조정, 실링 마감, 개폐 점검</li>
         </ul>
-        <a class="btn btn-line arrow" style="margin-top:26px" href="/process">시공 과정 자세히 보기</a>
+        <div class="hero-ctas" style="margin-top:26px"><a class="btn btn-line arrow" href="/process">시공 과정 자세히 보기</a><button type="button" class="btn btn-ghost" data-open-film><span class="ic-play dark" aria-hidden="true"></span>브랜드 영상 보기</button></div>
       </div>
     </div>
   </div>
@@ -376,12 +379,19 @@
       <div class="links"><a href="/terms">이용약관</a><a href="/privacy"><b>개인정보처리방침</b></a></div>
       창창 · 운영 주식회사 블랭크 · 대표 최시준 · 사업자등록번호 161-86-03494<br>
       서울특별시 강남구 영동대로 602, 6층 제트71 · 문의 spaceblank0100@gmail.com
-      <p>창창은 고객과 시공 파트너를 연결하는 중개 플랫폼으로, 시공 계약의 당사자는 각 파트너입니다. 창창은 견적·시공 기록을 보관하고, 분쟁이 생기면 기록을 바탕으로 중재에 참여합니다.<br>사이트의 사진은 서비스 이해를 돕기 위해 제작한 연출 이미지이며, 실제 시공 사례가 아닙니다.</p>
+      <p>창창은 고객과 시공 파트너를 연결하는 중개 플랫폼으로, 시공 계약의 당사자는 각 파트너입니다. 창창은 견적·시공 기록을 보관하고, 분쟁이 생기면 기록을 바탕으로 중재에 참여합니다.<br>사이트의 사진과 영상은 서비스 이해를 돕기 위해 제작한 연출 이미지이며, 실제 시공 사례가 아닙니다.</p>
       <p>© 2026 CHANGCHANG FACTORY</p>
     </div>
   </div>
 </footer>
-<script src="/assets/app.js?v=202612021854" defer></script>
-<script src="/assets/home.js?v=202612021854" defer></script>
+<dialog class="film" id="filmDialog" aria-label="창창 브랜드 영상">
+  <button type="button" class="film-close" aria-label="영상 닫기">×</button>
+  <video id="filmVideo" controls playsinline preload="none" poster="/img/video-poster.webp">
+    <source data-src="/media/changchang-brand.mp4" type="video/mp4">
+  </video>
+  <p class="film-cap">창창 브랜드 영상 · 10초 · 서비스 이해를 돕기 위해 제작한 연출 영상입니다</p>
+</dialog>
+<script src="/assets/app.js?v=202612021920" defer></script>
+<script src="/assets/home.js?v=202612021920" defer></script>
 </body>
 </html>

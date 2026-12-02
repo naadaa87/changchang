@@ -10,6 +10,7 @@ public/            배포되는 정적 파일 (Cloudflare Pages 출력 폴더)
   *.html           build.py 로 생성된 페이지
   assets/          style.css, app.js, home.js, request.js, track.js, admin.js
   img/             홈페이지 이미지 (구글 드라이브 '창창팩토리_홈페이지_이미지' 01~19)
+  media/           브랜드 영상 changchang-brand.mp4 (홈 첫 화면·영상 팝업·소개 페이지)
 functions/api/     Cloudflare Pages Functions (서버 API)
   requests.js      POST 견적 요청 접수 (사진 최대 4장)
   track.js         POST 접수번호 + 휴대폰 뒤 4자리로 조회
@@ -42,7 +43,7 @@ build.py           src → public 빌드 (python3 build.py)
 
 ## Cloudflare Pages 설정
 
-- 프로젝트: `changchang` (주소 https://changchang-3tf.pages.dev) · 프로덕션 브랜치 `main`
+- 프로젝트: `changchangfactory` (주소 https://changchangfactory.pages.dev) · 프로덕션 브랜치 `main`
 - 빌드 명령: 없음 · 빌드 출력 디렉터리: `public`
 - 바인딩: D1 데이터베이스 `changchang-db` → 변수 이름 **`DB`**
 - 비밀값: **`ADMIN_KEY`** (관리자 로그인 키)

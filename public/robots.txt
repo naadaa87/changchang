@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /api/
-Sitemap: https://changchang-3tf.pages.dev/sitemap.xml
+Sitemap: https://changchangfactory.pages.dev/sitemap.xml

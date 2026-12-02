@@ -8,7 +8,7 @@ src/layout.html 과 src/pages/*.html 을 합쳐 public/*.html 을 만듭니다.
 import json, re, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).parent
-BASE = "https://changchang-3tf.pages.dev"
+BASE = "https://changchangfactory.pages.dev"
 VER = datetime.datetime.now().strftime("%Y%m%d%H%M")
 
 layout = (ROOT / "src/layout.html").read_text(encoding="utf-8")

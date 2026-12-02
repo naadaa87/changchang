@@ -55,3 +55,24 @@ window.ccSubmit = function (formId, endpoint, onDone) {
     }
   });
 };
+
+/* 브랜드 영상 팝업 */
+(function () {
+  const dlg = document.getElementById('filmDialog');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const v = document.getElementById('filmVideo');
+  const src = v.querySelector('source');
+  const hero = document.getElementById('heroVideo');
+  function open() {
+    if (!src.src) { src.src = src.dataset.src; v.load(); }
+    if (hero) hero.pause();
+    dlg.showModal();
+    v.currentTime = 0; v.muted = false;
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+  }
+  function close() { v.pause(); if (dlg.open) dlg.close(); }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-open-film]')) { e.preventDefault(); open(); } });
+  dlg.querySelector('.film-close').addEventListener('click', close);
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { v.pause(); if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const p = hero.play(); if (p && p.catch) p.catch(() => {}); } });
+})();

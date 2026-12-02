@@ -42,7 +42,7 @@ build.py           src → public 빌드 (python3 build.py)
 
 ## Cloudflare Pages 설정
 
-- 프로젝트: `changchang` · 프로덕션 브랜치 `main`
+- 프로젝트: `changchang` (주소 https://changchang-3tf.pages.dev) · 프로덕션 브랜치 `main`
 - 빌드 명령: 없음 · 빌드 출력 디렉터리: `public`
 - 바인딩: D1 데이터베이스 `changchang-db` → 변수 이름 **`DB`**
 - 비밀값: **`ADMIN_KEY`** (관리자 로그인 키)

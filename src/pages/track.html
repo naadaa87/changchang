@@ -1,0 +1,21 @@
+<!--{"title":"내 견적 조회 | 창창","desc":"접수번호와 휴대폰 번호 뒤 4자리로 견적 요청 진행 상황과 도착한 표준견적서를 확인하세요.","nav":"track","scripts":["track.js"],"noindex":true}-->
+<section class="page-hero" style="padding:44px 0 36px">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">홈</a> · 내 견적 조회</div>
+    <h1 class="h-xl" style="font-size:clamp(28px,3.4vw,40px)">내 견적 조회</h1>
+    <p class="lead">접수번호와 휴대폰 번호 뒤 4자리를 입력하면 진행 상황과 도착한 견적서를 볼 수 있습니다.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:40px">
+  <div class="wrap" style="max-width:980px">
+    <form class="form-card" id="trackForm" novalidate>
+      <div class="row3" style="grid-template-columns:1.4fr 1fr auto;align-items:end">
+        <div class="field" style="margin:0"><label for="t_code">접수번호</label><input class="input" id="t_code" name="code" placeholder="CC-000000-0000" maxlength="20" autocapitalize="characters"></div>
+        <div class="field" style="margin:0"><label for="t_phone">휴대폰 뒤 4자리</label><input class="input" id="t_phone" name="phone4" inputmode="numeric" maxlength="4" placeholder="0000"></div>
+        <button class="btn btn-primary" type="submit" style="height:50px">조회하기</button>
+      </div>
+      <div class="form-msg err" id="t_msg" role="alert"></div>
+    </form>
+    <div id="trackResult" style="margin-top:28px"></div>
+  </div>
+</section>

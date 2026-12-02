@@ -1,7 +1,9 @@
 // POST /api/partners — 파트너 입점 신청
 import { db, json, fail, readJson, str, nowKST, clientIp, rateLimit, HttpError } from '../../lib/db.js';
+import { notify } from '../../lib/notify.js';
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   try {
     const b = await readJson(request, 50_000);
     if (b.website) return json({ ok: true });
@@ -15,6 +17,11 @@ export async function onRequestPost({ request, env }) {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
       .bind(nowKST(), company, name, phone, str(b.bizno, 12), regions, str(b.items, 200), str(b.certs, 200), str(b.years, 20), str(b.link, 200), str(b.memo, 1000), ip)
       .run();
+    notify(ctx, `[창창] 파트너 입점 신청 · ${company}`, '파트너 입점 신청이 들어왔습니다', [
+      ['업체명', company], ['담당자', name], ['연락처', phone], ['사업자번호', str(b.bizno, 12)],
+      ['활동 지역', regions], ['가능 품목', str(b.items, 200)], ['인증·자격', str(b.certs, 200)],
+      ['업력', str(b.years, 20)], ['포트폴리오', str(b.link, 200)], ['메모', str(b.memo, 1000)],
+    ]);
     return json({ ok: true });
   } catch (err) {
     return fail(err);

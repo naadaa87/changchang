@@ -56,3 +56,10 @@ build.py           src → public 빌드 (python3 build.py)
 3. `main` 에 push 하면 Cloudflare 가 자동으로 배포합니다.
 
 사이트의 사진은 서비스 이해를 돕기 위한 연출 이미지입니다.
+
+## 관리자 키(ADMIN_KEY) 설정
+
+1. Cloudflare → Workers & Pages → `changchangfactory` → Settings → Variables and secrets → **Add**
+2. Type **Secret**, Variable name **ADMIN_KEY**, Value 에 관리자 키 입력 → Save
+3. Deployments 탭에서 최신 배포의 `…` → **Retry deployment** (또는 main 에 새 커밋 push)
+4. https://changchangfactory.pages.dev/admin 에서 그 키로 로그인

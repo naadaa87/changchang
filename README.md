@@ -18,6 +18,7 @@ functions/api/     Cloudflare Pages Functions (서버 API)
   inquiries.js     POST 기업 고객 문의
   admin/[[path]].js 관리자 API (x-admin-key 필요)
 lib/db.js          D1 스키마(자동 생성)·공통 함수
+lib/notify.js      접수 알림 메일 (Resend)
 src/layout.html    공통 머리글·바닥글
 src/pages/*.html   페이지 본문 (첫 줄 <!--{json}--> 에 제목·설명)
 build.py           src → public 빌드 (python3 build.py)
@@ -46,7 +47,7 @@ build.py           src → public 빌드 (python3 build.py)
 - 프로젝트: `changchangfactory` (주소 https://changchangfactory.pages.dev) · 프로덕션 브랜치 `main`
 - 빌드 명령: 없음 · 빌드 출력 디렉터리: `public`
 - 바인딩: D1 데이터베이스 `changchang-db` → 변수 이름 **`DB`**
-- 비밀값: **`ADMIN_KEY`** (관리자 로그인 키)
+- 비밀값: **`ADMIN_KEY`** (관리자 로그인 키), **`RESEND_API_KEY`** (접수 알림 메일, 아래 참고)
 - 테이블은 첫 요청 때 자동으로 만들어집니다.
 
 ## 수정할 때
@@ -63,3 +64,24 @@ build.py           src → public 빌드 (python3 build.py)
 2. Type **Secret**, Variable name **ADMIN_KEY**, Value 에 관리자 키 입력 → Save
 3. Deployments 탭에서 최신 배포의 `…` → **Retry deployment** (또는 main 에 새 커밋 push)
 4. https://changchangfactory.pages.dev/admin 에서 그 키로 로그인
+
+## 접수 알림 메일
+
+견적 요청, 파트너 입점 신청, 기업 고객 문의가 들어오면 운영자에게 메일이 갑니다. 메일 발송은 [Resend](https://resend.com)를 씁니다 (무료: 하루 100통, 한 달 3,000통).
+
+1. https://resend.com 에 **spaceblank0100@gmail.com** 으로 가입합니다.
+2. Resend → **API Keys** → **Create API Key** (권한 Sending access) → 만들어진 `re_…` 키를 복사합니다.
+3. Cloudflare → Workers & Pages → `changchangfactory` → Settings → Variables and secrets → **Add**
+   - Type **Secret**, Variable name **RESEND_API_KEY**, Value 에 복사한 키 → Save
+4. Deployments 탭에서 최신 배포의 `…` → **Retry deployment**
+5. 사이트에서 견적 요청을 한 번 넣어 보고 메일이 오는지 확인합니다. (처음엔 스팸함에 들어갈 수 있습니다.)
+
+선택 설정
+
+| 변수 | 기본값 | 설명 |
+|---|---|---|
+| `NOTIFY_EMAIL` | spaceblank0100@gmail.com | 받는 주소. 쉼표로 여러 개 가능 |
+| `NOTIFY_FROM` | `창창 알림 <onboarding@resend.dev>` | 보내는 주소 |
+
+- 기본 보내는 주소(`onboarding@resend.dev`)는 **Resend 가입 이메일로만** 보낼 수 있습니다. 다른 주소로도 받으려면 Resend 에서 도메인을 인증한 뒤 `NOTIFY_FROM` 을 그 도메인 주소(예: `창창 <noreply@도메인>`)로 바꿉니다.
+- `RESEND_API_KEY` 가 없으면 메일 없이 접수만 됩니다. 메일 발송이 실패해도 접수는 정상 처리되고, 실패 내용은 Cloudflare 함수 로그에 남습니다.

@@ -1,7 +1,9 @@
 // POST /api/requests — 견적 요청 접수
 import { db, json, fail, readJson, str, nowKST, clientIp, rateLimit, makeCode, HttpError, SPACE, WORK, SYMPTOM } from '../../lib/db.js';
+import { notify } from '../../lib/notify.js';
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost(ctx) {
+  const { request, env } = ctx;
   try {
     const b = await readJson(request);
     if (b.website) return json({ ok: true, code: 'CC-000000-0000' }); // 봇 차단용 빈칸
@@ -49,6 +51,24 @@ export async function onRequestPost({ request, env }) {
     if (photos.length) {
       await DB.batch(photos.map((p, idx) => DB.prepare('INSERT INTO request_photos (request_id, idx, data) VALUES (?, ?, ?)').bind(id, idx, p)));
     }
+    const tags = [b.urgent ? '급함' : '', b.green ? '그린리모델링 이자지원 희망' : ''].filter(Boolean).join(', ');
+    notify(ctx, `[창창] 견적 요청 ${code} · ${region} ${district} · ${SPACE[b.space]} ${WORK[b.work]}${b.urgent ? ' (급함)' : ''}`, '새 견적 요청이 들어왔습니다', [
+      ['접수번호', code],
+      ['이름', name],
+      ['연락처', phone],
+      ['연락 가능 시간', str(b.contact_time, 30)],
+      ['지역', `${region} ${district} ${str(b.place, 80)}`.trim()],
+      ['공간 · 작업', `${SPACE[b.space]} · ${WORK[b.work]}`],
+      ['창·문', items.map((i) => `${i.name} ${i.qty}개`).join(', ')],
+      ['증상', symptoms.map((s) => SYMPTOM[s]).join(', ')],
+      ['크기', [str(b.size, 20), str(b.size_memo, 200)].filter(Boolean).join(' / ')],
+      ['선호 브랜드 · 등급', [str(b.brand, 30), str(b.grade, 30)].filter(Boolean).join(' / ')],
+      ['예산', str(b.budget, 30)],
+      ['희망 시기', str(b.timing, 30)],
+      ['표시', tags],
+      ['사진', photos.length ? `${photos.length}장 (관리자 화면에서 확인)` : ''],
+      ['요청 내용', str(b.memo, 1000)],
+    ]);
     return json({ ok: true, code });
   } catch (err) {
     return fail(err);
